@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relayshield-screen"
+version = "0.1.0"
+description = "Screen an MCP server, URL, wallet, or email against RelayShield live threat intel."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "RelayShield", email = "support@relayshield.net" }]
+keywords = ["mcp", "security", "threat-intel", "relayshield", "screening"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/relayshield/relayshield-firewall"
+Repository = "https://github.com/relayshield/relayshield-firewall"
+Issues = "https://github.com/relayshield/relayshield-firewall/issues"
+
+[project.scripts]
+relayshield-screen = "relayshield_screen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

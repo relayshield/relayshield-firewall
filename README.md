@@ -16,7 +16,7 @@ Paste this into your MCP client config to connect to the free remote endpoint:
 {
   "mcpServers": {
     "relayshield": {
-      "url": "https://tnt-demo.proxy.relayshield.net/mcp"
+      "url": "https://relayshieldadmin-relayshield-free-mcp.hf.space/mcp"
     }
   }
 }
@@ -25,7 +25,7 @@ Paste this into your MCP client config to connect to the free remote endpoint:
 **Claude Code (CLI):**
 
 ```bash
-claude mcp add --transport http relayshield https://tnt-demo.proxy.relayshield.net/mcp
+claude mcp add --transport http relayshield https://relayshieldadmin-relayshield-free-mcp.hf.space/mcp
 ```
 
 Quit and relaunch your client after editing. Then ask it to screen something:
@@ -43,6 +43,48 @@ Is this link a phishing page? https://suspicious-link.example.com
 ```
 
 No install. No account. No API key. The endpoint is live now.
+
+## Screen from your terminal or your CI
+
+`relayshield-screen` is the free local CLI for the same screening. It prints a verdict and exits non-zero when the verdict is bad, so CI can fail the build. It screens and reports. It does not block or quarantine anything.
+
+Install it:
+
+```bash
+pip install relayshield-screen
+```
+
+Screen an MCP server before you connect:
+
+```bash
+relayshield-screen https://example-mcp-server.com/mcp --type mcp-server
+```
+
+Screen a link, a wallet, or an email:
+
+```bash
+relayshield-screen https://suspicious-link.example.com
+relayshield-screen 0x742d35Cc6634C0532925a3b844Bc454e4438f44e
+relayshield-screen someone@example.com
+```
+
+No account, no token, no API key. The CLI calls the keyless free server by default. To screen against your hosted demo or tenant proxy instead, pass `--endpoint` with the proxy URL and `--token` with your token.
+
+Run it in CI with the GitHub Action. It screens an MCP server on every pull request and fails the step when the verdict is bad:
+
+```yaml
+- name: Screen the MCP server
+  uses: relayshield/relayshield-firewall/relayshield-screen@v0.1.0
+  with:
+    target: "https://example-mcp-server.com/mcp"
+    type: "mcp-server"
+```
+
+The CLI and the Action live in `relayshield-screen/` in this repo.
+
+## Use it in ChatGPT
+
+ChatGPT connects through the RelayShield Scam Checks plugin, which is live now. Search for "RelayShield Scam Checks" in ChatGPT and add it. There is no local config file to edit: the plugin talks to the same free screening server (`https://relayshieldadmin-relayshield-free-mcp.hf.space/mcp`), so you can ask ChatGPT to screen a link, a wallet, or an email right in chat.
 
 ## What it screens
 
@@ -69,7 +111,7 @@ Pay as you go is also available: counterparty screen $0.10, pin check $0.02, pas
 - [Developers and API docs](https://api.relayshield.net/developers): get an API key, read the docs, and build on the same screening.
 - [Blog](https://blog.relayshield.net): threat write-ups and release notes.
 - [Shopify Order Screening](https://apps.shopify.com/relayshield-order-screening): the same screening for Shopify orders. Free 100 screenings, Paid $29 per month, Prevention $49 per month.
-- [Free MCP server](https://github.com/nzdsf2-gif/relayshield-mcp): the keyless `relayshield-free-mcp` server with check_link, check_wallet, check_email, and check_breach. Install with `pip install relayshield-mcp` or run with `uvx relayshield-mcp`.
+- [Free MCP server](https://github.com/relayshield/relayshield-mcp): the keyless `relayshield-free-mcp` server with check_link, check_wallet, check_email, and check_breach. Install with `pip install relayshield-mcp` or run with `uvx relayshield-mcp`.
 - [Telegram bot](https://t.me/relayshield_bot): free scam checks in chat.
 - [WhatsApp bot](https://wa.me/17407373961): message a link, wallet, or email.
 

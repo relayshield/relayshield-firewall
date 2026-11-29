@@ -1,0 +1,34 @@
+# Example: screen an MCP server on every pull request.
+#
+# Copy this file to .github/workflows/screen-mcp-server.yml in your repo.
+# It screens the MCP server your repo depends on, and fails the pull
+# request when RelayShield flags it. Replace the target URL with your
+# own server. No token is needed: the Action defaults to the keyless
+# free server. Only add a RELAYSHIELD_TOKEN repository secret if you
+# point the Action at an endpoint that needs one, for example the
+# hosted demo endpoint https://tnt-demo.proxy.relayshield.net/mcp
+# (the free tier needs no card: 50 screened calls a month).
+
+name: Screen MCP server
+
+on:
+  pull_request:
+    paths:
+      - "mcp.json"
+      - ".mcp.json"
+      - "claude_desktop_config.json"
+      - "server.json"
+
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Screen the MCP server
+        uses: relayshield/relayshield-firewall/relayshield-screen@v0.1.0
+        with:
+          target: "https://example-mcp-server.com/mcp"
+          type: "mcp-server"
+          # token is optional. Leave it out for the default keyless free
+          # server. Only set it when pointing at an endpoint that needs
+          # one, for example:
+          # token: ${{ secrets.RELAYSHIELD_TOKEN }}
