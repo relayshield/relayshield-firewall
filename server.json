@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "RelayShield MCP Proxy Firewall. Screens every MCP tool call. 50 free calls, then $49/month.",
+  "icons": [
+    {
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ],
+      "src": "https://relayshield.net/relayshield-logo.png"
+    }
+  ],
+  "name": "io.github.relayshield/relayshield-firewall",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tnt-demo.proxy.relayshield.net/mcp"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/relayshield/relayshield-firewall"
+  },
+  "title": "RelayShield Firewall",
+  "version": "0.3.0",
+  "websiteUrl": "https://relayshield.net"
+}
