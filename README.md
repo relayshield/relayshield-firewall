@@ -112,6 +112,8 @@ Pay as you go is also available: counterparty screen $0.10, pin check $0.02, pas
 - [Blog](https://blog.relayshield.net): threat write-ups and release notes.
 - [Shopify Order Screening](https://apps.shopify.com/relayshield-order-screening): the same screening for Shopify orders. Free 100 screenings, Paid $29 per month, Prevention $49 per month.
 - [Free MCP server](https://github.com/relayshield/relayshield-mcp): the keyless `relayshield-free-mcp` server with check_link, check_wallet, check_email, and check_breach. Install with `pip install relayshield-mcp` or run with `uvx relayshield-mcp`.
+- [Crypto Shield Mobile](https://cryptoshieldmobile.relayshield.net/): read-only wallet security for Solana, EVM, TON, Bitcoin, and XRP. Available on the Solana dApp Store.
+- [RelayShield Chrome extension](https://chromewebstore.google.com/detail/relayshield-link-wallet-e/fjpgbkdoekbmdfcbdpgnepbhaceilpbk): link, wallet, and email scam checks in the browser.
 - [Telegram bot](https://t.me/relayshield_bot): free scam checks in chat.
 - [WhatsApp bot](https://wa.me/17407373961): message a link, wallet, or email.
 
