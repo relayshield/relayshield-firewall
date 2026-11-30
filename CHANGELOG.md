@@ -1,0 +1,45 @@
+# Changelog
+
+All notable changes to this repo are documented here. The format follows
+Keep a Changelog. Dates are UTC.
+
+## Unreleased
+
+### Added
+
+- One-click config generator (`relayshield-config`): emits a ready-to-paste
+  mcp.json block for Claude Desktop, Claude Code, Cursor, or VS Code,
+  pointing at the keyless free server by default, with `--endpoint` and
+  `--token` overrides for a hosted tenant proxy.
+- Quarantine plus approve/deny in `relayshield-screen`: with
+  `--quarantine`, a new MCP server, or one whose fingerprint changed,
+  exits 3 until it is approved with `--approve`. The fingerprint is a
+  SHA-256 over the server URL and its exposed tool list. Approvals live
+  in `~/.relayshield-screen/state.json` on the local machine.
+- Pre-execution gate (`relayshield-gate`): screens a shell command, a
+  file write, or a package install before it runs. Blocks on a denylist
+  hit or a flagged URL, allows on unknown, and fails closed when the
+  check did not run. `--exec` runs a shell command only if the gate
+  allows it.
+
+## 0.1.0 - 2026-11-29
+
+### Added
+
+- `relayshield-screen` CLI: screen an MCP server URL, a URL, a wallet
+  address, or an email address against RelayShield live threat intel
+  and print a verdict. Exit 0 for no flags found, 1 for flagged, 2
+  when the check did not run. No verdict is ever called safe: the best
+  a check returns is unknown.
+- GitHub Action: screen an MCP server as a CI step
+  (`relayshield-screen/action.yml`, with a full example workflow in
+  `relayshield-screen/examples/screen-mcp-server.yml`). The step fails
+  when the verdict is bad and also when the check did not run.
+- Keyless free server default: the CLI and the Action call
+  `https://relayshieldadmin-relayshield-free-mcp.hf.space/mcp` with no
+  account, no token, and no API key. Verified live 2026-11-29: the CLI
+  screened `https://www.google.com` end to end and returned unknown,
+  no flags found. The `--endpoint` and `--token` overrides point at a
+  hosted tenant proxy, which needs a token.
+- PyPI package `relayshield-screen` 0.1.0: `pip install
+  relayshield-screen`.

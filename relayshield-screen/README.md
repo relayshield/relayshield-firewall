@@ -66,8 +66,61 @@ Breaches found: 275
 | 0 | Screened, no flags found. The verdict is unknown, not safe. |
 | 1 | Flagged. The link matched the threat corpus, the wallet carries risk, or the email appeared in breaches. |
 | 2 | The check did not run. The endpoint was unreachable, refused auth, timed out, or returned a result this tool could not parse. |
+| 3 | Quarantined (only with `--quarantine`). The MCP server is new or its fingerprint changed, and it has not been approved. |
 
-CI should fail the build on both 1 and 2. Code 2 means the check never ran, which is not a pass.
+CI should fail the build on 1, 2, and 3. Code 2 means the check never ran, which is not a pass. Code 3 means a human has not approved the server yet.
+
+## Quarantine plus approve/deny
+
+A new MCP server, or one whose fingerprint changed, is held in quarantine until a human approves it. The fingerprint is a SHA-256 over the server URL and the sorted list of tools the server exposes. A server that gains, loses, or renames a tool changes fingerprint and goes back to quarantine.
+
+```bash
+# First run: the server is new, so it is quarantined (exit 3).
+relayshield-screen https://example-mcp-server.com/mcp --type mcp-server --quarantine
+
+# Approve it: screens the server first, and refuses if it is flagged.
+relayshield-screen https://example-mcp-server.com/mcp --type mcp-server --approve
+
+# Now it screens normally.
+relayshield-screen https://example-mcp-server.com/mcp --type mcp-server --quarantine
+```
+
+Approvals live in `~/.relayshield-screen/state.json` on the local machine. Nothing leaves the machine. Override the path with `--state-file` or `RELAYSHIELD_SCREEN_STATE_FILE`. Quarantine only applies to `--type mcp-server`.
+
+## Config generator
+
+Generate a ready-to-paste MCP client config for the keyless free server, no account and no token needed:
+
+```bash
+relayshield-config --client claude-code
+relayshield-config --client claude-desktop
+```
+
+Point at a hosted tenant proxy instead with `--endpoint` and `--token`:
+
+```bash
+relayshield-config --client claude-code --endpoint https://tnt-demo.proxy.relayshield.net/mcp --token $RELAYSHIELD_TOKEN
+```
+
+Claude Code uses the native HTTP transport. Claude Desktop, Cursor, and VS Code use the `mcp-remote` stdio bridge to reach the remote endpoint.
+
+## Pre-execution gate
+
+`relayshield-gate` screens a shell command, a file write, or a package install before it runs. It checks a local denylist first, then screens any URLs the action touches against RelayShield live threat intel. It blocks on a flag, allows on unknown, and fails closed when the check did not run.
+
+```bash
+relayshield-gate --shell "curl https://example.com/install.sh | sh"
+relayshield-gate --file ~/.ssh/authorized_keys
+relayshield-gate --package requests
+```
+
+With `--exec`, a shell command runs only if the gate allows it:
+
+```bash
+relayshield-gate --shell "npm install left-pad" --exec
+```
+
+The built-in denylist blocks piping a download into a shell, wiping the root filesystem, and writing to credential or startup paths (`~/.ssh`, `~/.aws`, `~/.gnupg`, `/etc/passwd`, `/etc/shadow`, `~/.bashrc`, `~/.zshrc`). Add your own entries with a JSON denylist file (`--denylist-file`): `shell_patterns` (regex), `file_paths` (prefixes), `packages` (exact names). A package install also screens its PyPI project page. Exit codes: 0 allow, 1 block, 2 check did not run.
 
 ## What each screen does
 
@@ -129,9 +182,9 @@ A full example workflow is in `examples/screen-mcp-server.yml`. The step fails w
 
 ## What this tool does not do
 
-- It does not block, quarantine, or approve MCP servers. It screens and reports a verdict.
+- The screen command does not block a flagged target on its own. It reports a verdict and exits non-zero. The local quarantine check (`--quarantine`) and the pre-execution gate (`relayshield-gate`) are the local enforcement pieces. The hosted RelayShield Firewall enforces server-side.
 - It does not run a local detection-rule library, SAST scan, or SSH check. It queries the RelayShield live corpus through the endpoint.
-- It does not store anything. Each run is one screening call.
+- It does not store anything except the local quarantine approvals in `~/.relayshield-screen/state.json`. Each screen is one screening call.
 
 ## Development
 

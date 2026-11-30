@@ -157,6 +157,17 @@ class MCPClient:
         }
         self._post(notification, expect_response=False)
 
+    def list_tools(self):
+        """List the tools a server exposes. Returns a list of tool names.
+
+        Used to fingerprint an MCP server for quarantine: a server
+        whose tool list changes is a changed server. Raises
+        EndpointError when the server does not answer tools/list.
+        """
+        result = self._rpc("tools/list")
+        tools = result.get("tools", [])
+        return [tool.get("name", "") for tool in tools if isinstance(tool, dict)]
+
     def call_tool(self, name, arguments):
         """Call one tool. Returns the result text."""
         result = self._rpc(

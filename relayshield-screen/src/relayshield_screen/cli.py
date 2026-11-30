@@ -10,9 +10,14 @@ Exit codes:
 - 2: the check did not run. The endpoint was unreachable, refused
   auth, timed out, or returned a result we could not parse. CI should
   treat this as a failed check, not a pass.
+- 3: quarantined. With --quarantine, the MCP server is new or its
+  fingerprint changed, and it has not been approved. Approve it with
+  --approve, then screen it again.
 
-This tool screens and reports. It does not block, quarantine, or
-enforce anything. The hosted RelayShield Firewall is what enforces.
+This tool screens and reports. It does not enforce anything except
+the local quarantine check (--quarantine), which holds an unapproved
+MCP server before it is screened. The hosted RelayShield Firewall is
+what enforces server-side.
 """
 
 import argparse
@@ -23,6 +28,7 @@ import sys
 
 from . import __version__
 from .client import DEFAULT_ENDPOINT, DEFAULT_TIMEOUT, EndpointError, MCPClient
+from .quarantine import QuarantineStore, compute_fingerprint
 from .verdicts import (
     VerdictParseError,
     parse_breach_result,
@@ -121,11 +127,43 @@ def build_parser():
         help="Print the verdict as a single JSON object instead of human-readable text.",
     )
     parser.add_argument(
+        "--quarantine",
+        action="store_true",
+        help="MCP servers only: hold a new server, or one whose fingerprint changed, in quarantine and exit 3 until it is approved with --approve.",
+    )
+    parser.add_argument(
+        "--approve",
+        action="store_true",
+        help="MCP servers only: screen the server, and if it is not flagged, record its fingerprint as approved. Refuses to approve a flagged server.",
+    )
+    parser.add_argument(
+        "--state-file",
+        default=os.environ.get("RELAYSHIELD_SCREEN_STATE_FILE"),
+        help="Path to the local quarantine state file. Default: ~/.relayshield-screen/state.json. Also read from RELAYSHIELD_SCREEN_STATE_FILE.",
+    )
+    parser.add_argument(
         "--version",
         action="version",
         version="relayshield-screen " + __version__,
     )
     return parser
+
+
+def fetch_fingerprint(target, timeout):
+    """Fingerprint an MCP server: its URL plus its exposed tool list.
+
+    Talks to the target server directly with tools/list. When the
+    server does not answer, the fingerprint covers the URL alone, and
+    a server that later starts answering changes fingerprint.
+    Returns (fingerprint, tools_or_None).
+    """
+    probe = MCPClient(endpoint=target, timeout=timeout)
+    try:
+        probe.initialize()
+        tools = probe.list_tools()
+    except EndpointError:
+        return compute_fingerprint(target, None), None
+    return compute_fingerprint(target, tools), tools
 
 
 def fail(message, hint=None):
@@ -146,6 +184,54 @@ def main(argv=None):
                 "Could not tell what %r is. Pass --type mcp-server, --type url, "
                 "--type wallet, or --type email." % args.target
             )
+
+    if args.approve and screen_type != "mcp-server":
+        return fail("--approve only applies to MCP servers. Pass --type mcp-server.")
+    if args.quarantine and screen_type != "mcp-server":
+        print(
+            "note: --quarantine only applies to MCP servers; screening this "
+            "target without a quarantine check.",
+            file=sys.stderr,
+        )
+
+    store = None
+    fingerprint = None
+    if screen_type == "mcp-server" and (args.quarantine or args.approve):
+        fingerprint, _tools = fetch_fingerprint(args.target, args.timeout)
+        store = (
+            QuarantineStore(args.state_file)
+            if args.state_file
+            else QuarantineStore()
+        )
+
+    if args.quarantine and screen_type == "mcp-server":
+        status, _record = store.check(args.target, fingerprint)
+        if status != "approved":
+            store.record_seen(args.target, fingerprint)
+            if args.json:
+                print(json.dumps({
+                    "target": args.target,
+                    "type": screen_type,
+                    "quarantine": status,
+                    "fingerprint": fingerprint,
+                }))
+            else:
+                if status == "new":
+                    print(
+                        "QUARANTINED: %s has never been seen before."
+                        % args.target
+                    )
+                else:
+                    print(
+                        "QUARANTINED: %s changed since it was approved "
+                        "(fingerprint %s)." % (args.target, fingerprint[:12])
+                    )
+                print(
+                    "Run with --approve to approve this server, then "
+                    "screen it again."
+                )
+            return 3
+        store.save()
 
     screen = SCREENS[screen_type]
     client = MCPClient(
@@ -185,6 +271,20 @@ def main(argv=None):
                 "Note: no flags found means nothing is known against this "
                 "target. It does not mean the target is safe."
             )
+
+    if args.approve:
+        if not verdict.passed:
+            print(
+                "Not approved: the server was flagged, so its fingerprint "
+                "was not recorded.",
+                file=sys.stderr,
+            )
+            return 1
+        store.approve(args.target, fingerprint)
+        print(
+            "Approved: fingerprint %s recorded." % fingerprint[:12],
+            file=sys.stderr if args.json else sys.stdout,
+        )
 
     return 0 if verdict.passed else 1
 

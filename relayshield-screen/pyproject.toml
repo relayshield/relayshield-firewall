@@ -27,6 +27,8 @@ Issues = "https://github.com/relayshield/relayshield-firewall/issues"
 
 [project.scripts]
 relayshield-screen = "relayshield_screen.cli:main"
+relayshield-config = "relayshield_screen.configgen:main"
+relayshield-gate = "relayshield_screen.gate:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
