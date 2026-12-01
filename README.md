@@ -4,7 +4,7 @@
 
 **Screen any MCP server before you connect: free, no install, live threat intel.**
 
-145 monitored Telegram marketplaces. 850K+ indicators. 11M+ citations. All live, and screened against every MCP server, link, wallet, and email you check.
+147 monitored Telegram marketplaces. 930K+ indicators. 12.5M+ citations. All live, and screened against every MCP server, link, wallet, and email you check.
 
 ## Try it in 30 seconds: no install, no account, no API key
 
