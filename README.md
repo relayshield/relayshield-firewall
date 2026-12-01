@@ -6,6 +6,8 @@
 
 147 monitored Telegram marketplaces. 930K+ indicators. 12.5M+ citations. All live, and screened against every MCP server, link, wallet, and email you check.
 
+[Watch the 30-second launch video](assets/relayshield-firewall-launch-30s.mp4): an agent connects to a poisoned server, the screen catches it, and the free check runs first.
+
 ## Try it in 30 seconds: no install, no account, no API key
 
 Paste this into your MCP client config to connect to the free remote endpoint:
