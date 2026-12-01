@@ -88,7 +88,7 @@ ChatGPT connects through the RelayShield Scam Checks plugin, which is live now. 
 
 ## What it screens
 
-RelayShield screens against a live threat-intelligence corpus built from 145 monitored Telegram marketplaces, with 850K+ indicators and 11M+ citations. That corpus is what makes a verdict worth trusting: it comes from real criminal marketplaces, not a static list.
+RelayShield screens against a live threat-intelligence corpus built from 147 monitored Telegram marketplaces, with 930K+ indicators and 12.5M+ citations. That corpus is what makes a verdict worth trusting: it comes from real criminal marketplaces, not a static list.
 
 | Check | What it does |
 |---|---|
@@ -102,7 +102,7 @@ The free endpoint gives you the screening tools. The hosted Firewall adds the co
 
 ## Free tier and paid plans
 
-Free: 50 screened calls per month, no card required. When you need more, Firewall Direct is $49 per month (20,000 screened calls included, $0.002 per call overage). MSP is $69 per month per client org. Firewall plus Agent Verifiers is $109 per month combined (saves $19 against the $128 separate total).
+Free screening, no card required. When you need more, Firewall Direct is $49 per month (20,000 screened calls included, $0.002 per call overage). MSP is $69 per month per client org. Firewall plus Agent Verifiers is $109 per month combined (saves $19 against the $128 separate total).
 
 Pay as you go is also available: counterparty screen $0.10, pin check $0.02, passport issue $0.50, intent bind $0.10, intent settle check $0.10. All in USDC on Base via x402.
 
