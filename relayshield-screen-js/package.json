@@ -1,0 +1,48 @@
+{
+  "author": "RelayShield <support@relayshield.net>",
+  "bin": {
+    "relayshield-screen": "./bin/relayshield-screen.js"
+  },
+  "bugs": {
+    "url": "https://github.com/relayshield/relayshield-firewall/issues"
+  },
+  "description": "Screen an MCP server, URL, wallet, or email against RelayShield live threat intel.",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/relayshield/relayshield-firewall",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "security",
+    "firewall",
+    "threat-intel",
+    "phishing",
+    "scam",
+    "wallet",
+    "agents",
+    "relayshield",
+    "screening"
+  ],
+  "license": "MIT",
+  "main": "./src/index.js",
+  "name": "relayshield-screen",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/relayshield/relayshield-firewall.git"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
