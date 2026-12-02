@@ -2,15 +2,51 @@
 
 <!-- mcp-name: io.github.relayshield/relayshield-firewall -->
 
-**Screen any MCP server before you connect: free, no install, live threat intel.**
+<p align="center">
+  <img src="assets/relayshield-logo-400x400.png" alt="RelayShield" width="120">
+</p>
 
-147 monitored Telegram marketplaces. 930K+ indicators. 12.5M+ citations. All live, and screened against every MCP server, link, wallet, and email you check.
+<p align="center"><b>Check an MCP server, link, wallet or email against live threat intel before your agent trusts it.</b><br>
+Free to try. No account. No API key.</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/relayshield-screen"><img alt="npm" src="https://img.shields.io/npm/v/relayshield-screen?label=npm"></a>
+  <a href="https://pypi.org/project/relayshield-screen/"><img alt="PyPI" src="https://img.shields.io/pypi/v/relayshield-screen?label=PyPI"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <!-- Add the Glama score badge here once the Glama listing exists (awesome-mcp-servers asks for it). -->
+</p>
+
+## Try it now
+
+```bash
+npx relayshield-screen https://www.google.com
+```
+
+Real output:
+
+```text
+URL: https://www.google.com (no flags found)
+[UNKNOWN] https://www.google.com
+Signals: IOC corpus=False | threat feeds=False | domain age=10669d
+Note: no flags found means nothing is known against this target. It does not mean the target is safe.
+```
+
+The best verdict it ever returns is `unknown`. It never calls anything safe. Exit code `0` means no flags found, `1` means flagged,
+`2` means the check did not run (treat that as a failure in CI), and `3` means quarantined.
+
+Add `--type mcp-server` to screen an MCP server URL, or pass a wallet address or an email.
 
 [Watch the 30-second launch video](assets/relayshield-firewall-launch-30s.mp4): an agent connects to a poisoned server, the screen catches it, and the free check runs first.
 
-## Try it in 30 seconds: no install, no account, no API key
+## What this repo is
 
-Paste this into your MCP client config to connect to the free remote endpoint:
+This is the free screening layer. It reports; it does not block or quarantine, except the optional local quarantine check
+(`--quarantine`) that holds an unapproved MCP server. Enforcing at the tool call, with a console, an audit trail and policy, is the
+hosted RelayShield Firewall (see "Free tier and paid plans" below).
+
+## Add the free server to your MCP client
+
+No account, no API key. Paste this into your MCP client config to connect to the free remote endpoint:
 
 **Claude Desktop** (`claude_desktop_config.json`):
 
@@ -44,16 +80,13 @@ Check whether this wallet is safe to pay: 0x742d35Cc6634C0532925a3b844Bc454e4438
 Is this link a phishing page? https://suspicious-link.example.com
 ```
 
-No install. No account. No API key. The endpoint is live now.
-
 ## Screen from your terminal or your CI
 
-`relayshield-screen` is the free local CLI for the same screening. It prints a verdict and exits non-zero when the verdict is bad, so CI can fail the build. It screens and reports. It does not block or quarantine anything.
-
-Install it:
+`relayshield-screen` is the free local CLI for the same screening. It prints a verdict and exits non-zero when the verdict is bad, so CI can fail the build. It is available for both Node and Python, with the same verdicts, exit codes and quarantine fingerprint.
 
 ```bash
-pip install relayshield-screen
+npm install -g relayshield-screen      # Node 18+, no dependencies
+pip install relayshield-screen         # Python
 ```
 
 Screen an MCP server before you connect:
@@ -70,7 +103,7 @@ relayshield-screen 0x742d35Cc6634C0532925a3b844Bc454e4438f44e
 relayshield-screen someone@example.com
 ```
 
-No account, no token, no API key. The CLI calls the keyless free server by default. To screen against your hosted demo or tenant proxy instead, pass `--endpoint` with the proxy URL and `--token` with your token.
+The CLI calls the keyless free server by default. To screen against your hosted demo or tenant proxy instead, pass `--endpoint` with the proxy URL and `--token` with your token.
 
 Run it in CI with the GitHub Action. It screens an MCP server on every pull request and fails the step when the verdict is bad:
 
@@ -82,7 +115,7 @@ Run it in CI with the GitHub Action. It screens an MCP server on every pull requ
     type: "mcp-server"
 ```
 
-The CLI and the Action live in `relayshield-screen/` in this repo.
+The Python CLI and the Action live in `relayshield-screen/`. The Node package lives in `relayshield-screen-js/`.
 
 ## Use it in ChatGPT
 
@@ -90,7 +123,7 @@ ChatGPT connects through the RelayShield Scam Checks plugin, which is live now. 
 
 ## What it screens
 
-RelayShield screens against a live threat-intelligence corpus built from 147 monitored Telegram marketplaces, with 930K+ indicators and 12.5M+ citations. That corpus is what makes a verdict worth trusting: it comes from real criminal marketplaces, not a static list.
+RelayShield screens against a live threat-intelligence corpus collected from monitored criminal Telegram marketplaces, infostealer log dumps and public indicator feeds. A verdict of `unknown` means nothing is known against the target. It never means safe.
 
 | Check | What it does |
 |---|---|
@@ -118,7 +151,3 @@ Pay as you go is also available: counterparty screen $0.10, pin check $0.02, pas
 - [RelayShield Chrome extension](https://chromewebstore.google.com/detail/relayshield-link-wallet-e/fjpgbkdoekbmdfcbdpgnepbhaceilpbk): link, wallet, and email scam checks in the browser.
 - [Telegram bot](https://t.me/relayshield_bot): free scam checks in chat.
 - [WhatsApp bot](https://wa.me/17407373961): message a link, wallet, or email.
-
-## What this repo is
-
-This is the flagship repo for the RelayShield MCP Proxy Firewall. It is the front door: the free remote endpoint, the screening tools, and the links to everything else RelayShield builds. If you want to screen an MCP server before you connect, start here.
