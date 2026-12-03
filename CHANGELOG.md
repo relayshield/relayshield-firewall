@@ -22,6 +22,19 @@ Keep a Changelog. Dates are UTC.
   check did not run. `--exec` runs a shell command only if the gate
   allows it.
 
+
+## 0.1.1 (relayshield-screen) - 2026-12-03
+
+### Fixed
+
+- `relayshield-screen` printed nothing and exited 0 when started through
+  npm or npx, because the "am I the main module" check compared a symlink
+  path with the resolved path. Exit 0 means "screened, no flags found", so
+  a CI step could pass having checked nothing. The paths are now compared
+  after `realpath`, and a test starts the CLI through a symlink.
+- `package.json` now names `relayshield-screen-js` as the repository
+  directory, so the npm page links to the right folder.
+
 ## 0.1.0 - 2026-11-29
 
 ### Added

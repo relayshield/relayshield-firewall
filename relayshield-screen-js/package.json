@@ -38,11 +38,12 @@
   "name": "relayshield-screen",
   "repository": {
     "type": "git",
-    "url": "https://github.com/relayshield/relayshield-firewall.git"
+    "url": "https://github.com/relayshield/relayshield-firewall.git",
+    "directory": "relayshield-screen-js"
   },
   "scripts": {
     "test": "node --test"
   },
   "type": "module",
-  "version": "0.1.0"
+  "version": "0.1.1"
 }

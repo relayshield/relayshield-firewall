@@ -85,7 +85,7 @@ export class MCPClient {
     token = null,
     timeout = DEFAULT_TIMEOUT,
     clientName = "relayshield-screen",
-    clientVersion = "0.1.0",
+    clientVersion = "0.1.1",
   } = {}) {
     this.endpoint = endpoint.replace(/\/+$/, "");
     this.token = token;

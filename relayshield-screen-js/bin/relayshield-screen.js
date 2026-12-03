@@ -23,6 +23,7 @@
  * RelayShield Firewall is what enforces server-side.
  */
 
+import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import {
   DEFAULT_ENDPOINT,
@@ -318,9 +319,17 @@ export async function main(argv = process.argv.slice(2)) {
 }
 
 // Run as a CLI when executed directly, not when imported.
-const isMain =
-  process.argv[1] &&
-  pathToFileURL(process.argv[1]).href === import.meta.url;
+// npm and npx start the CLI through a symlink in node_modules/.bin, and the
+// module loader resolves that symlink, so the two paths must be compared
+// after realpath or main() never runs and the command exits 0 in silence.
+const isMain = (() => {
+  if (!process.argv[1]) return false;
+  try {
+    return pathToFileURL(realpathSync(process.argv[1])).href === import.meta.url;
+  } catch {
+    return false;
+  }
+})();
 if (isMain) {
   main()
     .then((code) => {

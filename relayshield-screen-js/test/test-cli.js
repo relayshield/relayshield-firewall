@@ -28,10 +28,27 @@ function runCli(args, env = {}) {
 }
 
 describe("CLI basics", () => {
+  it("prints output when started through a symlink, as npm and npx do", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rs-link-"));
+    const link = path.join(dir, "relayshield-screen");
+    fs.symlinkSync(BIN, link);
+    const { code, stdout } = await new Promise((resolve, reject) => {
+      const child = spawn(process.execPath, [link, "--version"]);
+      let out = "";
+      child.stdout.on("data", (chunk) => {
+        out += chunk;
+      });
+      child.on("error", reject);
+      child.on("close", (c) => resolve({ code: c, stdout: out }));
+    });
+    assert.equal(code, 0);
+    assert.match(stdout, /^relayshield-screen /);
+  });
+
   it("--version prints the version and exits 0", async () => {
     const { code, stdout } = await runCli(["--version"]);
     assert.equal(code, 0);
-    assert.match(stdout, /^relayshield-screen 0\.1\.0/);
+    assert.match(stdout, /^relayshield-screen 0\.1\.1/);
   });
 
   it("--help prints usage and exits 0", async () => {
