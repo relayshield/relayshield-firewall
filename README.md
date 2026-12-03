@@ -36,7 +36,11 @@ The best verdict it ever returns is `unknown`. It never calls anything safe. Exi
 
 Add `--type mcp-server` to screen an MCP server URL, or pass a wallet address or an email.
 
-[Watch the 30-second launch video](assets/relayshield-firewall-launch-30s.mp4): an agent connects to a poisoned server, the screen catches it, and the free check runs first.
+Watch video demo: an agent connects to a poisoned server, the screen catches it, and the free check runs first.
+
+https://github.com/user-attachments/assets/7f56ba98-78e0-4d04-80a2-1783780a9ee9
+
+
 
 ## What this repo is
 
