@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security report
+    url: https://github.com/relayshield/relayshield-firewall/blob/main/SECURITY.md
+    about: Report vulnerabilities privately, not in a public issue

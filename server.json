@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "description": "RelayShield MCP Proxy Firewall. Screens every MCP tool call. 50 free calls, then $49/month.",
+  "description": "RelayShield MCP Proxy Firewall: screen MCP servers, links, wallets, and email against live threat intel before your agent trusts them. Free screening, no account, no API key.",
   "icons": [
     {
       "mimeType": "image/png",

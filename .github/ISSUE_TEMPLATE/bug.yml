@@ -1,0 +1,18 @@
+name: Bug report
+description: The CLI, Action, config, gate, or quarantine misbehaves
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes: {label: What happened, placeholder: Command you ran and the output you got}
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes: {label: What you expected}
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes: {label: Version and install path, placeholder: "relayshield-screen 0.2.0, npx / pip / Action"}
+  - type: input
+    id: os
+    attributes: {label: OS and runtime, placeholder: "macOS 15, Node 20 / Python 3.12"}

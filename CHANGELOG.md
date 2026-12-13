@@ -5,6 +5,8 @@ Keep a Changelog. Dates are UTC.
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-13
+
 ### Added
 
 - One-click config generator (`relayshield-config`): emits a ready-to-paste

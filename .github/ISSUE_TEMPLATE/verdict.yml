@@ -1,0 +1,19 @@
+name: False positive / false negative verdict
+description: A screening verdict looks wrong
+labels: ["verdict"]
+body:
+  - type: dropdown
+    id: kind
+    attributes: {label: Kind, options: ["False positive (flagged, looks clean)", "False negative (no flags, looks malicious)"]}
+    validations: {required: true}
+  - type: input
+    id: target
+    attributes: {label: Target screened, placeholder: "MCP server URL, link, wallet, or email domain"}
+    validations: {required: true}
+  - type: textarea
+    id: output
+    attributes: {label: Full CLI output, placeholder: Paste the verdict block. No keys or tokens.}
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes: {label: Why you believe the verdict is wrong}

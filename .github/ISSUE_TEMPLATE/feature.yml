@@ -1,0 +1,11 @@
+name: Feature request
+description: A check, client config, or CI integration you want
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes: {label: Problem, placeholder: What are you trying to screen, and where does it hurt today}
+    validations: {required: true}
+  - type: textarea
+    id: proposal
+    attributes: {label: Proposal}
