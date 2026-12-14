@@ -117,7 +117,7 @@ Run it in CI with the GitHub Action. It screens an MCP server on every pull requ
 
 ```yaml
 - name: Screen the MCP server
-  uses: relayshield/relayshield-firewall/relayshield-screen@v0.2.0
+  uses: relayshield/relayshield-screen-action@v1
   with:
     target: "https://example-mcp-server.com/mcp"
     type: "mcp-server"
