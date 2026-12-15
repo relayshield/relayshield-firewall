@@ -148,7 +148,7 @@ class MCPClient:
             {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {},
-                "clientInfo": {"name": "relayshield-screen", "version": "0.1.0"},
+                "clientInfo": {"name": "relayshield-screen", "version": "0.2.0"},
             },
         )
         notification = {
