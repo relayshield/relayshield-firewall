@@ -48,7 +48,7 @@ describe("CLI basics", () => {
   it("--version prints the version and exits 0", async () => {
     const { code, stdout } = await runCli(["--version"]);
     assert.equal(code, 0);
-    assert.match(stdout, /^relayshield-screen 0\.1\.1/);
+    assert.match(stdout, /^relayshield-screen 0.2.0/);
   });
 
   it("--help prints usage and exits 0", async () => {

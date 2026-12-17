@@ -5,6 +5,10 @@ Keep a Changelog. Dates are UTC.
 
 ## Unreleased
 
+### Added
+
+- Delegated Verification receipts live, 2026-12-16: production `POST /v1/delegation/receipt` issues a signed, hash-only receipt binding merchant, ceiling, item class, expiry, and tool identity/version/manifest hash, with sequence and hash-chain fields. Included in the Firewall + Verifiers bundle, $0.10 pay-as-you-go standalone. SCITT-aligned fields, not SCITT compliant. Canonical: https://blog.relayshield.net/2026-12-16-delegated-verification-receipts-live
+
 ## 0.2.0 - 2026-12-13
 
 ### Added
