@@ -14,7 +14,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://tnt-demo.proxy.relayshield.net/mcp"
+      "url": "https://relayshieldadmin-relayshield-free-mcp.hf.space/mcp"
     }
   ],
   "repository": {
