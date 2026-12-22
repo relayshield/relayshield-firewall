@@ -6,7 +6,8 @@
   <img src="assets/relayshield-logo-400x400.png" alt="RelayShield" width="120">
 </p>
 
-<p align="center"><b>Check an MCP server, link, wallet or email against live threat intel before your agent trusts it.</b><br>
+<p align="center"><b>You found an MCP server that would save you an afternoon. You have no idea who runs it, what its tools really do, or whether connecting your agent hands it your credentials, files, and customer data.</b><br>
+RelayShield checks that server, link, wallet, or email against live threat intel before your agent trusts it.<br>
 Free to try. No account. No API key.</p>
 
 <p align="center">
@@ -19,6 +20,12 @@ Free to try. No account. No API key.</p>
 <p align="center">If this saves you from one poisoned server, star the repo so other MCP builders find it.</p>
 
 <p align="center"><img src="assets/flagged-verdict.gif" alt="relayshield-screen flagging a poisoned MCP server" width="720"></p>
+
+## When you reach for it
+
+1. **Before you add a server to your config.** Screen the MCP server URL first, while the decision is still just a line in a config file and not a live connection with your credentials behind it.
+2. **In CI, on every pull request.** The GitHub Action and the CLI exit non-zero on a flagged verdict, so a sketchy server fails the build instead of quietly joining the config.
+3. **When something already looks wrong.** Screen the server, link, wallet, or email from the incident and get a verdict with the signals behind it, instead of guessing whether it was the server.
 
 ## Try it now
 
