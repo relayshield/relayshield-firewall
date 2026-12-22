@@ -7,6 +7,17 @@ Keep a Changelog. Dates are UTC.
 
 ### Added
 
+- Cline install instructions (`llms-install.md`): one remote-server entry for Cline MCP settings pointing at the keyless free endpoint, with verify and troubleshooting steps. No local build and no API key for the free endpoint.
+- MCP Registry publish workflow (`.github/workflows/publish-mcp.yml`): manual dispatch only, validates `server.json`, authenticates with GitHub OIDC, and publishes to the MCP Registry.
+
+### Changed
+
+- MCP Registry metadata (`server.json`) is now version 0.3.1 and the remote endpoint points at the Hugging Face free server, `https://relayshieldadmin-relayshield-free-mcp.hf.space/mcp`, instead of the demo proxy endpoint.
+- `relayshield-screen` package version bumped to 0.2.0 in the JavaScript and Python package metadata, matching the v0.2.0 release.
+- README GitHub Action example now uses the published Marketplace action `relayshield/relayshield-screen-action@v1` instead of the in-repo path.
+
+### Added
+
 - Delegated Verification receipts live, 2026-12-16: production `POST /v1/delegation/receipt` issues a signed, hash-only receipt binding merchant, ceiling, item class, expiry, and tool identity/version/manifest hash, with sequence and hash-chain fields. Included in the Firewall + Verifiers bundle, $0.10 pay-as-you-go standalone. SCITT-aligned fields, not SCITT compliant. Canonical: https://blog.relayshield.net/2026-12-16-delegated-verification-receipts-live
 
 ## 0.2.0 - 2026-12-13
