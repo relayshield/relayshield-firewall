@@ -53,6 +53,10 @@ https://github.com/user-attachments/assets/7f56ba98-78e0-4d04-80a2-1783780a9ee9
 
 
 
+## Timeouts and fail-open versus fail-closed
+
+Screening should never hang a production flow. A screening call that times out (5 seconds by default in the hosted Firewall) fails open: the call is allowed through and logged, so a screening outage never blocks a legitimate payment or checkout. A borderline or unknown verdict also never blocks on its own; it is reported for review and relies on human approval. What fails closed is a flagged verdict: a HIGH result blocks or holds the call until a human decides. In CI the same split applies through exit codes: flagged fails the build, unknown passes with the verdict printed, and a check that did not run exits 2 so you can treat it as a failure.
+
 ## What this repo is
 
 This is the free screening layer. It reports; it does not block or quarantine, except the optional local quarantine check
