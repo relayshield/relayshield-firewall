@@ -174,6 +174,10 @@ def fail(message, hint=None):
 
 
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "skill-fingerprint":
+        from .skill_fingerprint import main as skill_fingerprint_main
+        return skill_fingerprint_main(argv[1:])
     args = build_parser().parse_args(argv)
 
     screen_type = args.screen_type
