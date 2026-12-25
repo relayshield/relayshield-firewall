@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "relayshield-screen"
-version = "0.2.0"
+version = "0.3.0"
 description = "Screen an MCP server, URL, wallet, or email against RelayShield live threat intel."
 readme = "README.md"
 license = { text = "MIT" }
