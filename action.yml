@@ -1,0 +1,41 @@
+name: "RelayShield Screen"
+description: "Screen links, wallets, packages and MCP servers in CI before your agent acts"
+author: "RelayShield"
+branding:
+  icon: "shield"
+  color: "green"
+inputs:
+  target:
+    description: "URL, wallet, email or MCP server URL to screen"
+    required: true
+  type:
+    description: "Optional type, for example mcp-server"
+    required: false
+    default: ""
+  endpoint:
+    description: "Optional hosted proxy endpoint"
+    required: false
+    default: ""
+  token:
+    description: "Optional proxy token, pass from secrets"
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - shell: bash
+      env:
+        RS_TARGET: ${{ inputs.target }}
+        RS_TYPE: ${{ inputs.type }}
+        RS_ENDPOINT: ${{ inputs.endpoint }}
+        RS_TOKEN: ${{ inputs.token }}
+      run: |
+        python3 -m pip install --quiet "relayshield-screen==0.3.0"
+        args=("$RS_TARGET")
+        if [ -n "$RS_TYPE" ]; then args+=(--type "$RS_TYPE"); fi
+        if [ -n "$RS_ENDPOINT" ]; then args+=(--endpoint "$RS_ENDPOINT"); fi
+        if [ -n "$RS_TOKEN" ]; then args+=(--token "$RS_TOKEN"); fi
+        relayshield-screen "${args[@]}"
