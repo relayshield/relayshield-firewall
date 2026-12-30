@@ -89,6 +89,32 @@ No account, no API key. Paste this into your MCP client config to connect to the
 claude mcp add --transport http relayshield https://relayshieldadmin-relayshield-free-mcp.hf.space/mcp
 ```
 
+**VS Code (GitHub Copilot):**
+
+Save this as `.mcp.json` at the workspace root. If the file already exists,
+add just the `relayshield` entry under `mcpServers` to keep your other servers.
+This example uses the same bridge as `relayshield-config --client vscode`
+and requires Node.js with `npx` on your PATH.
+
+```json
+{
+  "mcpServers": {
+    "relayshield": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://relayshieldadmin-relayshield-free-mcp.hf.space/mcp"
+      ]
+    }
+  }
+}
+```
+
+See the [VS Code MCP configuration reference](https://github.com/microsoft/vscode-docs/blob/main/docs/agents/reference/mcp-configuration.md)
+for the workspace and user-level file locations.
+
 Quit and relaunch your client after editing. Then ask it to screen something:
 
 ```
