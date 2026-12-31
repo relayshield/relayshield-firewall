@@ -15,6 +15,7 @@ Free to try. No account. No API key.</p>
   <a href="https://pypi.org/project/relayshield-screen/"><img alt="PyPI" src="https://img.shields.io/pypi/v/relayshield-screen?label=PyPI"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <!-- Add the Glama score badge here once the Glama listing exists (awesome-mcp-servers asks for it). -->
+  <a href="https://www.tensorblock.co/mcp/servers/github-relayshield-relayshield-firewall-869c6815"><img src="https://mcp-index.tensorblock.co/v1/servers/github-relayshield-relayshield-firewall-869c6815/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 <p align="center">If this saves you from one poisoned server, star the repo so other MCP builders find it.</p>
