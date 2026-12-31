@@ -197,6 +197,25 @@ RelayShield screens against a live threat-intelligence corpus collected from mon
 
 The free endpoint gives you the screening tools. The hosted Firewall adds the console, the audit trail, and policy enforcement that flags and blocks at the tool call as policy dictates.
 
+## Screening, sandboxing, and allowlists
+
+These are layers, not substitutes for each other. RelayShield is the screening layer: it checks a server, link, wallet, or email before you connect to it or pay it. Sandboxing and allowlists answer different questions, and a setup is stronger with more than one layer.
+
+| Approach | When it runs | What it answers | What it can miss |
+|---|---|---|---|
+| Pre-connect screening (RelayShield) | Before you connect or pay | Is this known to be bad, or suspicious, right now? | Behaviour after you connect, and threats nobody has seen yet (`unknown` never means safe) |
+| Static review and tool-list inspection | Before install, and when the tool list changes | What tools and permissions does it claim, and has that changed since you approved it? | What the server does at runtime, and changes made between reviews |
+| Runtime sandboxing and isolation | While the tool is running | What can it touch if it misbehaves, and how far can damage spread? | Whether the content itself is malicious, and data sent through channels you allowed |
+| Allowlists and approval (quarantine) | Before first use, and when a fingerprint changes | Has a person approved this exact server or version? | An approved server that is later compromised, and approval fatigue |
+
+In short: screening decides whether to connect at all, an allowlist records what you approved, static review checks what changed, and a sandbox limits the damage if something still goes wrong.
+
+Sources:
+
+- [OWASP MCP Top 10](https://owasp.org/www-project-mcp-top-10/)
+- [MCP security best practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+
 ## Free tier and paid plans
 
 Free screening, no card required. When you need more, Firewall Direct is $49 per month (20,000 screened calls included, $0.002 per call overage). MSP is $69 per month per client org. Firewall plus Agent Verifiers is $109 per month combined (saves $19 against the $128 separate total).

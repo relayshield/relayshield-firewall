@@ -7,6 +7,7 @@ Keep a Changelog. Dates are UTC.
 
 ### Added
 
+- README comparison table, "Screening, sandboxing, and allowlists", explaining how pre-connect screening differs from static review, runtime sandboxing, and allowlists, and why the layers complement each other.
 - Cline install instructions (`llms-install.md`): one remote-server entry for Cline MCP settings pointing at the keyless free endpoint, with verify and troubleshooting steps. No local build and no API key for the free endpoint.
 - MCP Registry publish workflow (`.github/workflows/publish-mcp.yml`): manual dispatch only, validates `server.json`, authenticates with GitHub OIDC, and publishes to the MCP Registry.
 
